@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>帳幕極簡 TRPG · 咒術迴戰</title>
+  <style>
+    :root {
+      --bg: #0f1216;
+      --panel: #171b21;
+      --panel-2: #1f252e;
+      --text: #e8edf2;
+      --muted: #98a2b3;
+      --line: rgba(255, 255, 255, 0.1);
+      --accent: #4fd1c5;
+      --accent-soft: rgba(79, 209, 197, 0.15);
+      --warn: #f6ad55;
+      --safe-b: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 10px 14px;
+      background: rgba(15, 18, 22, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .badge {
+      font-size: 12px; color: var(--accent); background: var(--accent-soft);
+      padding: 2px 8px; border-radius: 999px; font-family: ui-monospace, monospace;
+    }
+    button {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+      border-radius: 10px; padding: 8px 12px; font-size: 14px; cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #0c1215; border: none; font-weight: 700; }
+    button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    input, select, textarea {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 15px;
+    }
+    .shell {
+      max-width: 1200px; margin: 0 auto;
+      padding: 14px 14px calc(110px + var(--safe-b));
+      display: grid; grid-template-columns: 1fr; gap: 14px;
+    }
+    @media (min-width: 900px) {
+      .shell.playing { grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); align-items: start; }
+      .side-panel { position: sticky; top: 64px; }
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .card h2, .card h3 { margin: 0 0 10px; font-size: 16px; color: var(--accent); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .turn-meta {
+      display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 12px; color: var(--muted); font-family: ui-monospace, monospace; margin-bottom: 8px;
+    }
+    .turn-body { white-space: pre-wrap; font-size: 15.5px; }
+    .settlement {
+      background: rgba(246, 173, 85, 0.08); border: 1px solid rgba(246, 173, 85, 0.35);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; font-size: 13.5px; white-space: pre-wrap;
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .ledger-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px;
+    }
+    .pending { color: var(--warn); font-size: 12px; }
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: rgba(15, 18, 22, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line); padding-bottom: var(--safe-b);
+    }
+    .dock-inner { max-width: 1200px; margin: 0 auto; padding: 10px 14px; }
+    .dock-bar { display: flex; align-items: center; gap: 8px; }
+    .dock-sum { flex: 1; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sheet { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .sheet.open { display: block; }
+    .opt-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
+    @media (min-width: 640px) { .opt-grid { grid-template-columns: 1fr 1fr; } }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip { font-size: 13px; padding: 5px 10px; border-radius: 999px; }
+    .tracker { font-size: 13px; white-space: pre-wrap; color: var(--muted); }
+    .toast {
+      position: fixed; top: 62px; left: 50%; transform: translateX(-50%);
+      background: var(--panel-2); border: 1px solid var(--accent); padding: 6px 14px;
+      border-radius: 999px; font-size: 13px; z-index: 60; opacity: 0; transition: opacity 0.2s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <strong>帳幕極簡 TRPG</strong>
+      <span class="badge">規則 1.0 · RWD</span>
+      <span id="hdrGrade" class="badge">尚未創角</span>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button id="cmdProofBtn">【校對】</button>
+      <button id="cmdSealBtn">【封存】</button>
+      <button id="resetBtn">重開創角</button>
+    </div>
+  </header>
+
+  <div id="shell" class="shell">
+    <main id="mainCol"></main>
+    <aside id="sideCol" class="side-panel" style="display:none;"></aside>
+  </div>
+
+  <div id="dock" class="dock" style="display:none;">
+    <div class="dock-inner">
+      <div class="dock-bar">
+        <button id="toggleSheetBtn">展開選項</button>
+        <div id="dockSum" class="dock-sum">已選：1. 接續當前行動</div>
+        <button id="advanceBtn" class="primary">推進回合</button>
+      </div>
+      <div id="sheet" class="sheet">
+        <div id="optGrid" class="opt-grid"></div>
+        <div id="chips" class="chips"></div>
+        <div id="extraModules" class="chips"></div>
+        <input id="freeInput" placeholder="自由輸入（最高優先：可填台詞、動作、束縛、【校對】或【封存】）" />
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const KEY = "jujutsu_rwd_1_0_v1";
+    const CREATOR = {
+      physique: ["165–174 cm（靈巧敏捷型）", "175–184 cm（均衡標準型）", "185–192 cm（高大壓制型）", "193 cm 以上（修長巨人型）"],
+      technique: ["動態感知與節奏反制型", "空間位移與距離操控型", "咒力強化與近戰爆發型", "影子、式神或咒具操控型", "無術式・天與咒縛（純粹肉體怪物）"],
+      persona: ["低調內斂、能省話就省話", "冷靜毒舌、凡事講求合理", "慵懶隨性、關鍵時刻極狠", "表面禮貌溫和、內心瘋狂"],
+      finance: [
+        "東京老舊公寓獨居（月預算 85,000 日圓）",
+        "高專宿舍省錢苦修（微薄三級津貼）",
+        "咒術御三家旁系（資源充足但被高層盯上）"
+      ],
+      timeline: [
+        "2018年6月・東京高專一年級",
+        "2018年・京都高專陣營",
+        "2017年・百鬼夜行前夕",
+        "2006年・懷玉玉折篇"
+      ]
+    };
+    const MODS = ["順便記帳", "壓低氣息", "保留束縛", "附帶台詞"];
+
+    function freshState() {
+      return {
+        created: false,
+        name: "",
+        physique: CREATOR.physique[0],
+        technique: CREATOR.technique[0],
+        persona: CREATOR.persona[0],
+        finance: CREATOR.finance[0],
+        timeline: CREATOR.timeline[0],
+        grade: "四級",
+        bank: 120000,
+        cash: 15000,
+        budgetLeft: 85000,
+        mealsConfirmed: 0,
+        mealsPending: 0,
+        hp: 100,
+        ce: 100,
+        status: "無傷",
+        zoneTurns: 0,
+        blackFlash: 0,
+        stats: { melee: [1, 0], control: [1, 0], innate: [1, 0] },
+        turns: [],
+        ledger: [],
+        activeTab: "status",
+        selectedOpt: 0,
+        selectedChips: [],
+        lastDice: null,
+        systemNote: ""
+      };
+    }
+
+    let state = (() => {
+      try { return { ...freshState(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
+      catch { return freshState(); }
+    })();
+
+    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+    const countCJK = s => ((s.match(/[\u4e00-\u9fff]/g) || []).length + (s.replace(/[\u4e00-\u9fff]/g, " ").trim().match(/\S+/g) || []).length);
+    const isHR = () => state.technique.includes("天與咒縛");
+    const statLabels = () => isHR()
+      ? ["近戰體術", "肉體控制與感官閾值", "咒具適應與武技極限"]
+      : ["近戰體術", "咒力操控精度", "生得術式熟練度"];
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function addExp(key, amount) {
+      const capped = Math.min(45, Math.max(0, amount));
+      let [lv, exp] = state.stats[key];
+      exp += capped;
+      while (exp >= 100) { exp -= 100; lv += 1; }
+      state.stats[key] = [lv, exp];
+      return capped;
+    }
+
+    function buildTurn1() {
+      const actor = state.name.trim() || "未定";
+      const [l1, l2, l3] = statLabels();
+      const s = state.stats;
+      const body = [
+        `梅雨把高架橋下的柏油路洗得發黑，帳幕邊界像一層看不見的玻璃膜，把遠處的車流聲濾成了沉悶的低頻。${actor}站在門檻外半步，空氣裡混著鐵鏽、潮濕水泥與咒力殘穢的腥氣；高專的聯絡人沒有現身，只留下折得方正的簡報與尚未確認的交通憑證。`,
+        `二樓窗框後的陰影緩緩滑過，沒有發出多餘的腳步聲，卻在燈管閃爍的瞬間與視線對齊。你沒有替自己預先寫下台詞，也沒有急著把咒力推到極限，只是讓呼吸沉進胸腔，聽著雨水敲打雨遮的拍子，等著決定這一步要怎麼踩下去。`,
+        `帳內的氣壓比外面低了半度，指尖能感覺到殘穢順著牆縫往腳邊蔓延。遠處的巷口傳來一聲模糊的金屬碰撞，可能是風吹倒了垃圾桶，也可能是某種正在模仿人類作息的東西剛換了位置。`
+      ].join("\n\n").repeat(2).slice(0, 1080);
+
+      state.turns = [{
+        num: 1,
+        title: "帳下的鐵鏽味",
+        settlement: `創角基準完成｜${l1} Lv.${s.melee[0]} (${s.melee[1]}/100) /${l2} Lv.${s.control[0]} (${s.control[1]}/100) / ${l3} Lv.${s.innate[0]} (${s.innate[1]}/100)｜黑閃 ${state.blackFlash}`,
+        body,
+        tracker: [
+          `回合數：第 1 回合`,
+          `姓名 / 身高 / 評級：${actor} /${state.physique.split(" ")[0]} / ${state.grade}`, `時間 / 地點：${state.timeline} · 帳幕邊緣（已張開）`,
+          `【鎖定】原著主線進度與倒數錨點：序章建檔完成｜蝴蝶效應：尚未觸發`,
+          `財務狀況：存款 ¥${state.bank.toLocaleString()} / 錢包現金 ¥${state.cash.toLocaleString()}（剩餘預算 ¥${state.budgetLeft.toLocaleString()}｜已確認 ${state.mealsConfirmed}/3 餐、待確認 ${state.mealsPending} 餐）`, `體力 / 咒力 / 傷勢：體力 ${state.hp}% / 咒力 ${state.ce}\% / 狀態：${state.status}`,
+          `指標：${l1} Lv.${s.melee[0]}(${s.melee[1]}/100) /${l2} Lv.${s.control[0]}(${s.control[1]}/100) / ${l3} Lv.${s.innate[0]}(${s.innate[1]}/100) / 黑閃：${state.blackFlash}`
+        ].join("\n")
+      }];
+    }
+
+    function renderCreator() {
+      const makeSel = (id, label, arr, val) => `
+        <div class="field"><label>${label}</label><select id="${id}">${
+          arr.map(x => `<option ${x === val ? "selected" : ""}>${x}</option>`).join("")
+        }</select></div>`;
+      document.getElementById("mainCol").innerHTML = `
+        <section class="card">
+          <h2>開局創角（送出時可順便填寫角色姓名）</h2>
+          <div class="field"><label>角色姓名（可留空維持未定）</label><input id="cName" value="${state.name}" placeholder="例如：伏黑／自訂姓名" /></div>
+          ${makeSel("cPhys", "1. 身高與體格", CREATOR.physique, state.physique)}
+          ${makeSel("cTech", "2. 初始生得術式方向", CREATOR.technique, state.technique)}
+          ${makeSel("cPers", "3. 性格與存在感", CREATOR.persona, state.persona)}
+          ${makeSel("cFin", "4. 生活與財務模式", CREATOR.finance, state.finance)}
+          ${makeSel("cTime", "5. 開局時間線與陣營", CREATOR.timeline, state.timeline)}
+          <button id="startGameBtn" class="primary" style="width:100%;">完成創角並進入第 1 回合</button>
+        </section>`;
+      document.getElementById("startGameBtn").onclick = () => {
+        state.name = document.getElementById("cName").value.trim();
+        state.physique = document.getElementById("cPhys").value;
+        state.technique = document.getElementById("cTech").value;
+        state.persona = document.getElementById("cPers").value;
+        state.finance = document.getElementById("cFin").value;
+        state.timeline = document.getElementById("cTime").value;
+        if (state.finance.includes("御三家")) { state.bank = 1500000; state.cash = 80000; state.budgetLeft = 500000; }
+        else if (state.finance.includes("高專宿舍")) { state.bank = 45000; state.cash = 6000; state.budgetLeft = 30000; }
+        state.created = true;
+        buildTurn1();
+        save();
+        render();
+      };
+    }
+
+    function renderGame() {
+      const latest = state.turns[state.turns.length - 1];
+      const mainEl = document.getElementById("mainCol");
+      mainEl.innerHTML = `
+        ${state.systemNote ? `<section class="card"><h3>系統暗號輸出</h3><div class="turn-body">${state.systemNote}</div></section>` : ""}
+        ${state.turns.map(t => `
+          <article class="card">
+            <div class="turn-meta"><span>【第 ${t.num} 回合－${t.title}】</span><span>純正文 ${countCJK(t.body)} 字</span></div>
+            ${t.num > 1 && t.settlement ? `<div class="settlement">【上回合結算與 EXP】\n${t.settlement}</div>` : ""}
+            <div class="turn-body">${t.body}</div>
+          </article>
+        `).join("")}`;
+
+      const sideEl = document.getElementById("sideCol");
+      sideEl.style.display = "block";
+      sideEl.innerHTML = `
+        <section class="card">
+          <div class="tabs">
+            <button class="${state.activeTab === "status" ? "active" : ""}" data-tab="status">狀態追蹤</button>
+            <button class="${state.activeTab === "ledger" ? "active" : ""}" data-tab="ledger">待確認帳本</button>
+            <button class="${state.activeTab === "train" ? "active" : ""}" data-tab="train">訓練小遊戲</button>
+          </div>
+          <div id="tabBody"></div>
+        </section>`;
+      renderSideTab(latest);
+
+      const opts = [
+        "1. 接續當前行動（成功率 70%｜成功：掌握節奏／失敗：吃下試探代價）",
+        "2. 突發事件／變數（帳內異動或外部干擾）",
+        "3. 【原著主線錨點】（殘穢與高層風向提示）",
+        "4. 自由輸入（以自訂輸入為最高優先）"
+      ];
+      document.getElementById("optGrid").innerHTML = opts.map((o, i) =>
+        `<button class="${state.selectedOpt === i ? "active" : ""}" data-opt="${i}" style="text-align:left;">${o}</button>`
+      ).join("");
+      document.getElementById("chips").innerHTML = MODS.map(m =>
+        `<button class="chip ${state.selectedChips.includes(m) ? "active" : ""}" data-chip="${m}">${m}</button>`
+      ).join("");
+      document.getElementById("extraModules").innerHTML = `
+        <button class="chip" id="mealTagBtn">記一筆待確認餐費</button>
+        <button class="chip" id="miniDiceBtn">邊緣穩流 70% 擲骰</button>`;
+
+      const free = document.getElementById("freeInput").value.trim();
+      document.getElementById("dockSum").textContent =
+        `已選：${opts[state.selectedOpt].split("（")[0]}${state.selectedChips.length ? ` [${state.selectedChips.join("/")}]` : ""}${free ? `「${free}」` : ""}`;
+    }
+
+    function renderSideTab(latest) {
+      const box = document.getElementById("tabBody");
+      if (state.activeTab === "status") {
+        box.innerHTML = `<div class="tracker">${latest ? latest.tracker : ""}</div>`;
+      } else if (state.activeTab === "ledger") {
+        box.innerHTML = `
+          ${state.ledger.length ? state.ledger.map(x => `
+            <div class="ledger-row">
+              <span>${x.text} <span class="pending">[${x.status}]</span></span>
+              <button data-confirm="${x.id}">${x.status === "待確認" ? "確認" : "還原"}</button>
+            </div>`).join("") : `<div class="tracker">目前沒有待確認帳目。</div>`}
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <input id="ledInp" placeholder="新增待確認項目（如：餐費 ¥900）" />
+            <button id="ledAdd">加入</button>
+          </div>`;
+        document.getElementById("ledAdd").onclick = () => {
+          const v = document.getElementById("ledInp").value.trim();
+          if (!v) return;
+          state.ledger.push({ id: Date.now(), text: v, status: "待確認" });
+          state.mealsPending += 1;
+          save(); render();
+        };
+        box.onclick = e => {
+          const b = e.target.closest("[data-confirm]"); if (!b) return;
+          const item = state.ledger.find(x => x.id === +b.dataset.confirm);
+          if (!item) return;
+          item.status = item.status === "待確認" ? "已確認" : "待確認";
+          save(); render();
+        };
+      } else {
+        const d = state.lastDice;
+        box.innerHTML = `
+          <div class="tracker">三拍節奏對練 / 邊緣穩流（押注 1–100）\n${d ? `最近擲骰：${d.roll} / ${d.tier}%（${d.ok ? "成功" : "失準"}）` : "尚未擲骰"}</div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+            <button id="roll40">穩健 40%</button>
+            <button id="roll70">標準 70%</button>
+            <button id="roll95">極限 95%</button>
+          </div>`;
+        const doRoll = tier => {
+          const roll = Math.floor(Math.random() * 100) + 1;
+          const ok = roll <= tier;
+          if (roll <= 5) { state.blackFlash += 1; state.zoneTurns = 3; }
+          state.lastDice = { tier, roll, ok };
+          save(); render(); toast(`擲出 ${roll}（${ok ? "成功" : "失準"}）`);
+        };
+        document.getElementById("roll40").onclick = () => doRoll(40);
+        document.getElementById("roll70").onclick = () => doRoll(70);
+        document.getElementById("roll95").onclick = () => doRoll(95);
+      }
+    }
+
+    function runSpecialCommand(cmd) {
+      const actor = state.name.trim() || "未定";
+      const pending = state.ledger.filter(x => x.status === "待確認").map(x => x.text).join("、") || "無";
+      if (cmd === "【校對】") {
+        state.systemNote = `【校對】近 ${Math.min(5, state.turns.length)} 回合核對｜角色：${actor}｜傷勢：${state.status}｜待確認帳目：${pending}｜Zone 剩餘：${state.zoneTurns} 回合。`; } else if (cmd === "【封存】") { state.systemNote = `【封存】${actor}｜${state.timeline}｜${state.grade}｜存款¥${state.bank}/現金¥${state.cash}｜黑閃${state.blackFlash}｜待確認：${pending}`;
+      }
+      save(); render(); toast(`已輸出 ${cmd}`); }  function advanceTurn() { const raw = document.getElementById("freeInput").value.trim(); if (raw === "【校對】" \vert{}\vert{} raw === "【封存】") { runSpecialCommand(raw); return; } const next = state.turns.length + 1; const actor = state.name.trim() \vert{}\vert{} "未定"; const action = raw \vert{}\vert{} `選項 ${state.selectedOpt + 1}${state.selectedChips.length ? `（${state.selectedChips.join("、")}）` : ""}`; const dice = state.lastDice; const gain = addExp("control", dice?.ok ? 12 : 6); if (state.zoneTurns > 0) state.zoneTurns -= 1;  const settlement = [ `骰子：${dice ? `${dice.roll} / ${dice.tier}%（${dice.ok ? "成功" : "失準"}）` : "無"}`,
+        `金錢：未擅自扣款（存款 ¥${state.bank.toLocaleString()} / 現金 ¥${state.cash.toLocaleString()}｜待確認 ${state.mealsPending} 餐）`, `EXP：${statLabels()[1]} +${gain}（上限 45）` ].join("｜");  const body = [ `第 ${next} 回合的雨勢沒有減弱，${actor}的行動「${action}」在帳幕內激起一圈細微的咒力漣漪。遠處的陰影沒有立刻退開，反而在光線折射裡拉長了輪廓，像是在等待下一步的破綻。`,
+        `在場者的視線短暫停頓，沒有替你補上任何台詞或表情；帳本上的待確認項目依舊維持原狀，直到你親自拍板是否結算。`,
+        `街角殘穢仍在流動，風壓貼著地面掠過，決策點再次停在你的面前。`
+      ].join("\n\n").repeat(2).slice(0, 1060);
+
+      const [l1, l2, l3] = statLabels();
+      const s = state.stats;
+      state.turns.push({
+        num: next,
+        title: `餘波與對峙 ${next}`, settlement, body, tracker: [ `回合數：第 ${next} 回合`,
+          `姓名 / 身高 / 評級：${actor} /${state.
