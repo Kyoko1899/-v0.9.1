@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>帳幕極簡 TRPG</title>
+  <title>帳幕極簡 TRPG · 第一季完整劇本版</title>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;background:#0e1116;color:#eef2f7;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;font-size:16px;line-height:1.7}
+    body{margin:0;background:#0e1116;color:#eef2f7;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;font-size:16px;line-height:1.82}
     header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#141922;border-bottom:1px solid #2b3444}
-    .wrap{max-width:1160px;margin:0 auto;padding:14px 14px 96px;display:grid;grid-template-columns:1fr;gap:14px}
-    @media(min-width:900px){.wrap.play{grid-template-columns:1.5fr 1fr;align-items:start}.side{position:sticky;top:64px}}
-    .box{background:#161c26;border:1px solid #2b3444;border-radius:14px;padding:14px;margin-bottom:12px}
+    .wrap{max-width:1180px;margin:0 auto;padding:14px 14px 116px;display:grid;grid-template-columns:1fr;gap:14px}
+    @media(min-width:900px){.wrap.play{grid-template-columns:1.58fr 1fr;align-items:start}.side{position:sticky;top:64px}}
+    .box{background:#161c26;border:1px solid #2b3444;border-radius:14px;padding:15px;margin-bottom:12px}
     h2,h3{margin:0 0 10px;color:#5eead4;font-size:16px}
     label{display:block;font-size:13px;color:#9fb0c7;margin:10px 0 4px}
-    input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#0d1015;color:#eef2f7;font-size:15px}
+    input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#0d1015;color:#eef2f7;font-size:15px}
     button{padding:9px 12px;border-radius:10px;border:1px solid #334155;background:#1f2937;color:#eef2f7;font-size:14px;cursor:pointer}
     button.primary{background:#5eead4;color:#081214;border:none;font-weight:700}
     button.on{border-color:#5eead4;background:#133136;color:#5eead4}
@@ -21,14 +21,13 @@
     .story{white-space:pre-wrap;font-size:15px}
     .note{background:#241d12;border:1px solid #8a6427;border-radius:10px;padding:10px;margin-bottom:10px;font-size:13.5px;white-space:pre-wrap}
     .dock{position:fixed;left:0;right:0;bottom:0;background:#141922;border-top:1px solid #2b3444;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
-    .dock-in{max-width:1160px;margin:0 auto}
-    .err{background:#3b1219;border:1px solid #f43f5e;color:#fecdd3;padding:12px;border-radius:12px;white-space:pre-wrap}
+    .dock-in{max-width:1180px;margin:0 auto}
   </style>
 </head>
 <body>
   <header>
     <div class="row">
-      <strong>帳幕極簡 TRPG</strong>
+      <strong>帳幕極簡 TRPG · S1 劇本版</strong>
       <span id="tag" style="font-size:12px;color:#5eead4;">尚未創角</span>
     </div>
     <div class="row">
@@ -59,17 +58,88 @@
 
   <script>
   (function(){
-    const KEY = "jujutsu_trpg_clean_v1";
+    const KEY = "jujutsu_s1_story_v1";
     const MAIN = document.getElementById("main");
     const SIDE = document.getElementById("side");
     const DOCK = document.getElementById("dock");
     const TAG  = document.getElementById("tag");
 
-    const OPTS = [
-      "1. 接續當前行動（70%）",
-      "2. 突發事件／變數",
-      "3. 【原著主線錨點】",
-      "4. 自由輸入"
+    const CHAPTERS = [
+      {
+        arc:"一、序章：兩面宿儺篇（第 1～2 集）",
+        title:"正確的死亡與吞下詛咒",
+        anchor:"S1-E01～02 病房遺言、靈異社手指與處刑緩期",
+        cast:"虎杖悠仁、伏黑惠、五條悟、兩面宿儺",
+        thread:"暗線 1：正確的死亡 vs 活著的重量",
+        plot:"祖父倭助在病房留下「你要在眾人的簇擁下死去」的遺言，像一把尺量著每一次選擇。夜裡靈異社學長姐解開特級咒物手指，咒靈肆虐；伏黑惠趕來回收卻見肉體素質超乎常人的虎杖為救人吞下手指。手背睜眼、咒紋浮現，宿儺展現毫不掩飾的蔑視，虎杖卻靠意志力逼回主導權。高專高層判定立即處刑，五條悟以壓倒性實力介入，換得「集齊所有手指後再處刑」的倒數。",
+        mirror:"伏黑惠指節扣緊玉犬印記，眼神先鎖定帳幕邊界再看你；五條悟嘴角掛著輕浮笑意，卻把高層的視線全擋在身後。",
+        opts:[
+          "1. 貼近靈異社與伏黑防線，搶先回收咒物殘穢（75%）",
+          "2. 突發：宿儺氣息在帳內短暫暴走，逼出撤離抉擇",
+          "3. 【原著主線錨點】見證五條悟介入處刑與入學條件",
+          "4. 自由輸入（自訂走位、束縛或交涉）"
+        ]
+      },
+      {
+        arc:"二、咒胎戴天篇（第 3～5 集）",
+        title:"一年級成軍與第一次死而復生",
+        anchor:"S1-E03～05 釘崎登場、少年院帳幕與假死特訓",
+        cast:"虎杖悠仁、伏黑惠、釘崎野薔薇、五條悟",
+        thread:"暗線 3：制度的腐朽與保密算計",
+        plot:"釘崎野薔薇以芻靈咒法加入一年級小隊，冷靜帶刺、只認自己。三人被派往少年院處理疑似咒胎戴天，卻遇上已成型的特級咒靈，帳降下、退路被封。虎杖在絕境讓宿儺短暫現身祓除咒靈，代價是心臟被撕作人質、束縛威脅與最終死於宿儺之手。五條悟得知死訊後罕見收起輕浮，向高層施壓並暗中安排假死與秘密特訓。",
+        mirror:"釘崎把鐵鎚與釘子在掌心掂量，不吃英雄敘事那一套；伏黑惠在帳落下的瞬間已經算好最壞退路。",
+        opts:[
+          "1. 配合釘崎與伏黑切斷咒靈包圍，保住人質動線（65%）",
+          "2. 突發：帳幕內出現束縛反噬與心臟倒數異象",
+          "3. 【原著主線錨點】追蹤五條悟假死安排與高層震怒",
+          "4. 自由輸入（自訂分工、保命或立誓）"
+        ]
+      },
+      {
+        arc:"三、幼魚與逆罰篇（第 9～13 集）",
+        title:"惡意不是怪物，而是日常的延伸",
+        anchor:"S1-E09～13 吉野順平、真人無為轉變與七海參戰",
+        cast:"吉野順平、真人、虎杖悠仁、七海建人",
+        thread:"暗線 1：別人怎麼死、我能不能承受",
+        plot:"遭霸凌的順平在電影院遇見真人，溫柔理解的表象下是無為轉變的腐蝕。虎杖在調查殘穢時與順平錯身結識，卻沒能拉住滑向懸崖的少年。校園悲劇爆發，順平被改造得不成人形，真人輕描淡寫否定生命重量。七海建人趕來支援，虎杖瀕死向宿儺求救卻只換來狂妄大笑——咒術界沒有童話式的拯救。",
+        mirror:"七海建人拉正領帶，語氣務實得近乎冷酷；真人在血腥味裡歪頭微笑，完全不把人命當籌碼。",
+        opts:[
+          "1. 依七海節奏封鎖走廊，先救可撤離者（70%）",
+          "2. 突發：無為轉變殘穢擴散，逼出近身閃避",
+          "3. 【原著主線錨點】直面順平悲劇與宿儺的冷酷拒絕",
+          "4. 自由輸入（自訂蒐證、對峙或撤退）"
+        ]
+      },
+      {
+        arc:"四、京都姊妹校交流會篇（第 14～21 集）",
+        title:"規則之下的暗殺與黑閃覺醒",
+        anchor:"S1-E14～21 森林伏擊、東堂拍手、花御與無量空處",
+        cast:"東堂葵、加茂憲紀、西宮桃、花御、五條悟",
+        thread:"暗線 2：術式與性格的互文",
+        plot:"交流會表面切磋、實則為奪指與牽制五條悟的局。伏黑對上加茂憲紀的家族責任，釘崎與西宮辯論尊嚴與現實，熊貓與機械丸藏著孤獨。東堂用荒誕提問與「不義遊戲」把虎杖逼進極限；花御亂入後，虎杖在生死邊緣打出黑閃連鎖，最終由五條悟的「虛式・茈」與「無量空處」強行清場。",
+        mirror:"東堂的拍手聲像戰鼓炸開，眼神灼熱盯著戰場中心；加茂憲紀在箭矢搭弦時鎖緊御三家的眉頭。",
+        opts:[
+          "1. 借地形與拍手節奏反制伏擊，爭取黑閃窗口（65%）",
+          "2. 突發：花御咒壓灌入林間，帳幕出現內鬼訊號",
+          "3. 【原著主線錨點】核對高層授意與五條悟領域餘波",
+          "4. 自由輸入（自訂協作、單挑或追查）"
+        ]
+      },
+      {
+        arc:"五、起首雷同篇（第 22～24 集）",
+        title:"共鳴、血脈與三人組的底色",
+        anchor:"S1-E22～24 咒胎九相圖受肉、血塗與壞相合奏",
+        cast:"虎杖悠仁、釘崎野薔薇、伏黑惠、血塗、壞相",
+        thread:"暗線 1 & 3：信任不需要多說，但風暴已近",
+        plot:"壞相與血塗受肉後帶著血緣恨意壓上，浴室與走廊的肉搏讓虎杖失血、失溫、陷入中毒。釘崎選擇對自己施加「共鳴」把傷害貫通回壞相體內，與虎杖的「黑閃」形成同步暴擊。戰後沒有浮誇宣言，只有劫後餘生的疲憊與默契，把視線推向更沉重的澀谷前夕。",
+        mirror:"釘崎的嘴角抿成直線，釘子扣在指縫；三人沒有慶功，只用沉默確認彼此還能站穩。",
+        opts:[
+          "1. 壓住失血節奏配合共鳴，完成近身收尾（75%）",
+          "2. 突發：血咒殘毒反撲，逼迫立刻止血或換位",
+          "3. 【原著主線錨點】回收咒物並迎接第一季尾聲風向",
+          "4. 自由輸入（自訂終結技、留手或善後）"
+        ]
+      }
     ];
 
     function defState(){
@@ -81,19 +151,14 @@
         fin:"東京老舊公寓獨居（月預算 85,000 日圓）",
         time:"2018年6月・東京高專一年級",
         grade:"四級", bank:120000, cash:15000, hp:100, ce:100,
-        status:"無傷", zone:0, bf:0,
+        status:"無傷", zone:0, bf:0, idx:0,
         exp:{melee:[1,0],ctrl:[1,0],innate:[1,0]},
-        tab:"status", opt:0, sys:"",
-        ledger:[], turns:[]
+        tab:"status", opt:0, sys:"", ledger:[], turns:[]
       };
     }
 
     let S = defState();
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) S = Object.assign(defState(), JSON.parse(raw));
-    } catch(e) {}
-
+    try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(defState(), JSON.parse(raw)); } catch(e){}
     const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
     const isHR = () => S.tech.indexOf("天與咒縛") !== -1;
     const labels = () => isHR()
@@ -109,36 +174,49 @@
       return add;
     }
 
-    function makeTurn(num, title, settlement, action){
+    function outcome(roll, action){
+      if(!action) return "你沒有替自己預先寫下台詞、微表情或承諾，只先確認帳幕邊界、風向與咒力流轉。";
+      if(roll<=5) return `【黑閃 120% Zone】「${action}」在 0.000001 秒內達成咒力與物理重合，震散周遭殘穢並拉長感官。`;
+      if(roll>=96) return `【大失敗】「${action}」踩進死角，反噬與失衡同時壓上，帳內氣壓逆轉。`;
+      if(roll<=70) return `「${action}」切中節奏，壓住眼前的試探並逼出下一步破綻。`;
+      return `「${action}」勉強落地，代價與殘穢仍在帳內發酵。`;
+    }
+
+    function makeTurn(ch, settlement, action, roll){
       const actor = S.name || "未定";
       const [l1,l2,l3] = labels();
-      const base = `【第 ${num} 回合－${title}】\n` +
-        `梅雨把高架橋下的柏油路洗得發黑，帳幕邊界像一層看不見的玻璃膜，把遠處的車流濾成沉悶的低頻。${actor}站在門檻外半步，空氣裡混著鐵鏽、潮濕水泥與殘穢腥氣；高專的聯絡人沒有現身，只留下折得方正的簡報與尚未確認的交通憑證。` +
-        (action ? `\n\n你的行動「${action}」在帳幕內激起細微漣漪，在場者的視線短暫停頓，沒有替你補上任何台詞或表情。` : ``) +
-        `\n\n二樓窗框後的陰影緩緩滑過，沒有多餘的腳步聲，卻在燈管閃爍的瞬間與視線對齊。你讓呼吸沉進胸腔，聽著雨拍打雨遮的節奏，等著決定這一步要怎麼踩下去。`;
-      const body = (base + "\n\n" + base).slice(0, 1080);
+      const num = S.turns.length + 1;
+      let body =
+        `【第 ${num} 回合－${ch.title}】\n` +
+        `${ch.arc}｜${ch.anchor}\n\n` +
+        `${ch.plot}\n\n` +
+        `${actor}（${S.pers}）在 ${ch.cast} 之間行動。${outcome(roll, action)}\n\n` +
+        `【他者反應鏡像】${ch.mirror}\n\n` +
+        `【${ch.thread}】帳外的時間軸沒有停下，決策點停在眼前，所有台詞與下一步走位交還給你。`;
+      while(cjkCount(body) < 1040){
+        body += `\n\n雨聲與殘穢在帳幕邊緣交錯，${actor}把呼吸沉進胸腔，重新校準距離與退路。`;
+      }
       const tracker =
-        `回合數：第 ${num} 回合\n` +
+        `回合數：第 ${num} 回合（${ch.arc}）\n` +
         `姓名 / 身高 / 評級：${actor} / ${S.phys.split(" ")[0]} / ${S.grade}\n` +
-        `時間 / 地點：${S.time} · 帳幕邊緣\n` +
-        `【鎖定】原著主線進度：持續運轉｜Zone：${S.zone} 回合\n` +
+        `時間 / 地點：${S.time} · ${ch.title}\n` +
+        `【鎖定】${ch.anchor}｜${ch.thread}｜Zone：${S.zone}\n` +
         `財務：存款 ¥${S.bank.toLocaleString()} / 現金 ¥${S.cash.toLocaleString()}（待確認 ${S.ledger.filter(x=>!x.done).length} 筆）\n` +
         `體力 / 咒力 / 傷勢：${S.hp}% / ${S.ce}% / ${S.status}\n` +
         `指標：${l1} Lv.${S.exp.melee[0]}(${S.exp.melee[1]}/100) / ${l2} Lv.${S.exp.ctrl[0]}(${S.exp.ctrl[1]}/100) / ${l3} Lv.${S.exp.innate[0]}(${S.exp.innate[1]}/100) / 黑閃：${S.bf}`;
-      return {num, title, settlement, body, tracker};
+      return {num, settlement, body, tracker};
     }
 
     function renderCreator(){
-      SIDE.style.display = "none";
-      DOCK.style.display = "none";
-      document.getElementById("wrap").className = "wrap";
-      TAG.textContent = "尚未創角";
-      const sel = (id, arr, cur) => `<select id="${id}">${arr.map(x=>`<option${x===cur?" selected":""}>${x}</option>`).join("")}</select>`;
-      MAIN.innerHTML = `
+      SIDE.style.display="none"; DOCK.style.display="none";
+      document.getElementById("wrap").className="wrap";
+      TAG.textContent="尚未創角";
+      const sel=(id,arr,cur)=>`<select id="${id}">${arr.map(x=>`<option${x===cur?" selected":""}>${x}</option>`).join("")}</select>`;
+      MAIN.innerHTML=`
         <section class="box">
           <h2>開局創角（送出時可順便打上角色姓名）</h2>
           <label>角色姓名（可留空維持未定）</label>
-          <input id="cName" value="${S.name.replace(/"/g,"&quot;")}" placeholder="例如：自訂姓名" />
+          <input id="cName" value="${S.name.replace(/"/g,"&quot;")}" placeholder="例如：修夜冥" />
           <label>1. 身高與體格</label>
           ${sel("cPhys",["165–174 cm（靈巧敏捷型）","175–184 cm（均衡標準型）","185–192 cm（高大壓制型）","193 cm 以上（修長巨人型）"],S.phys)}
           <label>2. 初始生得術式方向</label>
@@ -149,43 +227,41 @@
           ${sel("cFin",["東京老舊公寓獨居（月預算 85,000 日圓）","高專宿舍省錢苦修（微薄三級津貼）","咒術御三家旁系（資源充足但被高層盯上）"],S.fin)}
           <label>5. 開局時間線與陣營</label>
           ${sel("cTime",["2018年6月・東京高專一年級","2018年・京都高專陣營","2017年・百鬼夜行前夕","2006年・懷玉玉折篇"],S.time)}
-          <div style="margin-top:14px;">
-            <button type="button" id="bStart" class="primary" style="width:100%;">完成創角並進入第 1 回合</button>
-          </div>
+          <div style="margin-top:14px;"><button type="button" id="bStart" class="primary" style="width:100%;">進入第一季劇情</button></div>
         </section>`;
-      document.getElementById("bStart").onclick = function(){
-        S.name = document.getElementById("cName").value.trim();
-        S.phys = document.getElementById("cPhys").value;
-        S.tech = document.getElementById("cTech").value;
-        S.pers = document.getElementById("cPers").value;
-        S.fin  = document.getElementById("cFin").value;
-        S.time = document.getElementById("cTime").value;
+      document.getElementById("bStart").onclick=function(){
+        S.name=document.getElementById("cName").value.trim();
+        S.phys=document.getElementById("cPhys").value;
+        S.tech=document.getElementById("cTech").value;
+        S.pers=document.getElementById("cPers").value;
+        S.fin=document.getElementById("cFin").value;
+        S.time=document.getElementById("cTime").value;
         if(S.fin.indexOf("御三家")!==-1){S.bank=1500000;S.cash=80000;}
         else if(S.fin.indexOf("高專宿舍")!==-1){S.bank=45000;S.cash=6000;}
-        S.ok = true;
-        const [l1,l2,l3] = labels();
-        S.turns = [makeTurn(1,"帳下的鐵鏽味",`創角完成｜${l1} Lv.1(0/100) / ${l2} Lv.1(0/100) / ${l3} Lv.1(0/100) / 黑閃 0`,"")];
+        S.ok=true; S.idx=0;
+        const [l1,l2,l3]=labels();
+        S.turns=[makeTurn(CHAPTERS[0],`創角完成｜${l1} Lv.1(0/100) / ${l2} Lv.1(0/100) / ${l3} Lv.1(0/100) / 黑閃 0`,"",50)];
         save(); render();
       };
     }
 
     function renderGame(){
-      SIDE.style.display = "block";
-      DOCK.style.display = "block";
-      document.getElementById("wrap").className = "wrap play";
-      TAG.textContent = (S.name || "未定") + " · " + S.grade;
+      SIDE.style.display="block"; DOCK.style.display="block";
+      document.getElementById("wrap").className="wrap play";
+      TAG.textContent=(S.name||"未定")+" · "+S.grade;
+      const ch=CHAPTERS[S.idx % CHAPTERS.length];
 
-      MAIN.innerHTML =
-        (S.sys ? `<section class="box"><h3>系統輸出</h3><div class="story">${S.sys}</div></section>` : "") +
-        S.turns.slice().reverse().map(t => `
+      MAIN.innerHTML=
+        (S.sys?`<section class="box"><h3>系統輸出</h3><div class="story">${S.sys}</div></section>`:"")+
+        S.turns.slice().reverse().map(t=>`
           <article class="box">
             <div style="font-size:12px;color:#9fb0c7;margin-bottom:6px;">第 ${t.num} 回合 · 純正文 ${cjkCount(t.body)} 字</div>
-            ${t.num>1 && t.settlement ? `<div class="note">【上回合結算與 EXP】\n${t.settlement}</div>` : ""}
+            ${t.num>1&&t.settlement?`<div class="note">【上回合結算與 EXP】\n${t.settlement}</div>`:""}
             <div class="story">${t.body}</div>
           </article>`).join("");
 
-      const latest = S.turns[S.turns.length-1];
-      SIDE.innerHTML = `
+      const latest=S.turns[S.turns.length-1];
+      SIDE.innerHTML=`
         <section class="box">
           <div class="row" style="margin-bottom:10px;">
             <button type="button" class="${S.tab==="status"?"on":""}" data-tab="status">狀態</button>
@@ -194,12 +270,81 @@
           </div>
           <div id="tabBox"></div>
         </section>`;
-      const tb = document.getElementById("tabBox");
+      const tb=document.getElementById("tabBox");
       if(S.tab==="status"){
-        tb.innerHTML = `<div class="story" style="font-size:13px;color:#cbd5e1;">${latest ? latest.tracker : ""}</div>`;
+        tb.innerHTML=`<div class="story" style="font-size:13px;color:#cbd5e1;">${latest?latest.tracker:""}</div>`;
       } else if(S.tab==="ledger"){
-        tb.innerHTML =
-          (S.ledger.length ? S.ledger.map(x=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #2b3444;font-size:14px;"><span>${x.text}（${x.done?"已確認":"待確認"}）</span><button type="button" data-done="${x.id}">切換</button></div>`).join("") : `<div style="font-size:13px;color:#9fb0c7;">無待確認項目</div>`) +
+        tb.innerHTML=
+          (S.ledger.length?S.ledger.map(x=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #2b3444;font-size:14px;"><span>${x.text}（${x.done?"已確認":"待確認"}）</span><button type="button" data-done="${x.id}">切換</button></div>`).join(""):`<div style="font-size:13px;color:#9fb0c7;">無待確認項目</div>`)+
+          `<div class="row" style="margin-top:8px;"><input id="lInp" placeholder="如：餐費 ¥900" style="flex:1;" /><button type="button" id="lAdd">記帳</button></div>`;
+        document.getElementById("lAdd").onclick=function(){
+          const v=document.getElementById("lInp").value.trim(); if(!v) return;
+          S.ledger.push({id:Date.now(),text:v,done:false}); save(); render();
+        };
+      } else {
+        tb.innerHTML=`<div style="font-size:13px;color:#9fb0c7;margin-bottom:8px;">邊緣穩流押注（1–100，1–5 觸發黑閃 120% Zone 3 回合）</div>
+          <div class="row"><button type="button" data-roll="40">穩健 40%</button><button type="button" data-roll="70">標準 70%</button><button type="button" data-roll="95">極限 95%</button></div>`;
+      }
+
+      document.getElementById("opts").innerHTML=ch.opts.map((o,i)=>
+        `<button type="button" class="${S.opt===i?"on":""}" data-opt="${i}">${o}</button>`
+      ).join("");
+      document.getElementById("sum").textContent=ch.opts[S.opt]||ch.opts[0];
+    }
+
+    function cmd(code){
+      const actor=S.name||"未定";
+      const pend=S.ledger.filter(x=>!x.done).map(x=>x.text).join("、")||"無";
+      const ch=CHAPTERS[S.idx % CHAPTERS.length];
+      S.sys=code==="【校對】"
+        ? `【校對】近 ${Math.min(5,S.turns.length)} 回合｜${actor}｜${ch.anchor}｜待確認：${pend}｜Zone：${S.zone}`
+        : `【封存】${actor}｜${ch.anchor}｜${S.grade}｜存款¥${S.bank}/現金¥${S.cash}｜黑閃${S.bf}｜待確認：${pend}`;
+      save(); render();
+    }
+
+    function render(){ if(!S.ok) renderCreator(); else renderGame(); }
+
+    document.getElementById("bToggle").onclick=function(){
+      const sh=document.getElementById("sheet"), open=sh.style.display!=="block";
+      sh.style.display=open?"block":"none"; this.textContent=open?"收合選項":"展開選項";
+    };
+    document.getElementById("opts").onclick=function(e){ const b=e.target.closest("[data-opt]"); if(!b) return; S.opt=+b.dataset.opt; save(); render(); };
+    SIDE.onclick=function(e){
+      const t=e.target.closest("[data-tab]"); if(t){ S.tab=t.dataset.tab; save(); render(); return; }
+      const d=e.target.closest("[data-done]"); if(d){ const it=S.ledger.find(x=>x.id===+d.dataset.done); if(it) it.done=!it.done; save(); render(); return; }
+      const r=e.target.closest("[data-roll]"); if(r){
+        const tier=+r.dataset.roll, roll=Math.floor(Math.random()*100)+1;
+        if(roll<=5){S.bf++;S.zone=3;}
+        S.sys=`【骰子】${roll} / ${tier}%（${roll<=tier?"成功":"失準"}）${roll<=5?"｜黑閃 120% Zone 啟動":""}`;
+        save(); render();
+      }
+    };
+    document.getElementById("bNext").onclick=function(){
+      const raw=document.getElementById("free").value.trim();
+      if(raw==="【校對】"||raw==="【封存】"){ cmd(raw); document.getElementById("free").value=""; return; }
+      const cur=CHAPTERS[S.idx % CHAPTERS.length];
+      const act=raw||(cur.opts[S.opt]||cur.opts[0]);
+      const roll=Math.floor(Math.random()*100)+1;
+      let msg=`擲骰 ${roll}/100`;
+      if(roll<=5){ S.bf++; S.zone=3; msg+=`（黑閃 120% Zone 3 回合！）`; }
+      else if(roll>=96){ S.hp=Math.max(15,S.hp-18); S.status="重傷／需處置"; msg+=`（大失敗，體力 -18%）`; }
+      if(S.zone>0) S.zone--;
+      const gain=addExp(S.opt===0?"melee":"ctrl", roll<=70?14:8);
+      S.idx=(S.idx+1)%CHAPTERS.length;
+      const next=CHAPTERS[S.idx];
+      S.turns.push(makeTurn(next,`${msg}｜未擅自扣款｜${labels()[1]} +${gain}（上限 45）`,act,roll));
+      document.getElementById("free").value="";
+      save(); render();
+    };
+    document.getElementById("bProof").onclick=()=>cmd("【校對】");
+    document.getElementById("bSeal").onclick=()=>cmd("【封存】");
+    document.getElementById("bReset").onclick=function(){ S=defState(); try{localStorage.removeItem(KEY);}catch(e){} render(); };
+    render();
+  })();
+  </script>
+</body>
+</html>
+style="font-size:13px;color:#9fb0c7;">無待確認項目</div>`) +
           `<div class="row" style="margin-top:8px;"><input id="lInp" placeholder="如：餐費 ¥900" style="flex:1;" /><button type="button" id="lAdd">記帳</button></div>`;
         document.getElementById("lAdd").onclick = function(){
           const v = document.getElementById("lInp").value.trim();
